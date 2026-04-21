@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Columna Izquierda: Productos -->
+    <div class="col-lg-7">
+        <h4 class="mb-4 fw-600">Nuestros Productos</h4>
+        <div class="row g-3">
+            {% for p in productos %}
+            <div class="col-md-6 fade-in">
+                <div class="card product-card h-100">
+                    <img src="{{ p.imagen }}" class="card-img-top product-img" alt="{{ p.nombre }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ p.nombre }}</h5>
+                        <p class="price-tag mb-3">${{ "%.2f"|format(p.precio) }}</p>
+                        <a href="{{ url_for('agregar', producto_id=p.id) }}" class="btn btn-primary w-100">
+                            <i class="bi bi-plus-lg me-1"></i> Agregar al Carrito
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Columna Derecha: Carrito -->
+    <div class="col-lg-5">
+        <div class="cart-container fade-in">
+            <h4 class="mb-4 d-flex justify-content-between align-items-center">
+                <span>Tu Carrito</span>
+                <span class="badge bg-primary rounded-pill">{{ carrito|length }}</span>
+            </h4>
+            
+            {% if carrito %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th class="text-end">Precio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in carrito %}
+                        <tr>
+                            <td>{{ item.nombre }}</td>
+                            <td class="text-end">${{ "%.2f"|format(item.precio) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="total-section d-flex justify-content-between align-items-center mb-4">
+                <span class="h5 mb-0">Total a Pagar:</span>
+                <span class="h4 mb-0 fw-bold text-primary">${{ "%.2f"|format(total) }}</span>
+            </div>
+
+            <div class="d-grid gap-2">
+                <a href="{{ url_for('limpiar_carrito') }}" class="btn btn-outline-danger">
+                    <i class="bi bi-trash3 me-1"></i> Vaciar Carrito
+                </a>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <i class="bi bi-cart-x display-4 text-muted mb-3 d-block"></i>
+                <p class="text-muted">El carrito está vacío. ¡Agrega algunos productos!</p>
+            </div>
+            {% endif %}
+
+            <!-- Sección de Sesiones y Cookies -->
+            <div class="btn-section mt-4">
+                <h6 class="text-muted text-uppercase small fw-bold mb-3">Gestión de Sesión</h6>
+                <div class="row g-2 mb-4">
+                    <div class="col-6">
+                        <a href="{{ url_for('ver_sesion') }}" class="btn btn-outline-custom w-100 btn-sm">
+                            <i class="bi bi-eye me-1"></i> Ver Datos
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <a href="{{ url_for('limpiar_sesion') }}" class="btn btn-outline-custom w-100 btn-sm">
+                            <i class="bi bi-x-circle me-1"></i> Limpiar Sesión
+                        </a>
+                    </div>
+                </div>
+
+                <h6 class="text-muted text-uppercase small fw-bold mb-3">Gestión de Cookies</h6>
+                <div class="row g-2">
+                    <div class="col-12 mb-2">
+                        <a href="{{ url_for('guardar_cookies') }}" class="btn btn-outline-custom w-100 btn-sm">
+                            <i class="bi bi-save me-1"></i> Guardar en Cookies
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <a href="{{ url_for('recuperar_cookies') }}" class="btn btn-outline-custom w-100 btn-sm">
+                            <i class="bi bi-cloud-download me-1"></i> Recuperar
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <a href="{{ url_for('eliminar_cookies') }}" class="btn btn-outline-custom w-100 btn-sm">
+                            <i class="bi bi-trash me-1"></i> Eliminar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
